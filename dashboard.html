@@ -796,6 +796,34 @@
   <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <script src="js/market-chart.js"></script>
   <script src="js/pwa.js"></script>
+  <!-- Display-only clear of Recent Trade History: stored data is untouched.
+       Set XTH_DISPLAY_CLEARED to false to show real trades again. -->
+  <script id="xeroai-trade-history-clear">
+  (function(){
+    var XTH_DISPLAY_CLEARED = true;
+    if(!XTH_DISPLAY_CLEARED) return;
+    var EMPTY = '<tr class="th-empty"><td colspan="6">No trades yet. Trades will appear here as soon as XEROAI opens one.</td></tr>';
+    var obs, busy = false;
+    function clearAll(){
+      if(busy) return; busy = true;
+      if(obs) obs.disconnect();
+      var body = document.getElementById('tradeHistoryBody');
+      if(body && body.innerHTML !== EMPTY) body.innerHTML = EMPTY;
+      busy = false;
+      watch();
+    }
+    function watch(){
+      var body = document.getElementById('tradeHistoryBody');
+      if(!body) return;
+      if(!obs) obs = new MutationObserver(clearAll);
+      obs.observe(body,{childList:true,subtree:true,characterData:true});
+    }
+    function init(){ clearAll(); }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    window.addEventListener('load', init);
+  })();
+  </script>
+
 
   <script id="xeroai-connect-dropdown">
     (function(){

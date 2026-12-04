@@ -216,5 +216,46 @@
   <script src="js/analytics.js"></script>
   <script src="js/analytics-feed.js"></script>
   <script src="js/pwa.js"></script>
+  <!-- Display-only clear: hides the stats + weekly bars without touching stored data.
+       Set XAN_DISPLAY_CLEARED to false to show real data again. -->
+  <script>
+  (function(){
+    var XAN_DISPLAY_CLEARED = true;
+    if(!XAN_DISPLAY_CLEARED) return;
+    var obs, busy = false;
+    function $(id){ return document.getElementById(id); }
+    function setText(id, t, strip){
+      var el = $(id); if(!el) return;
+      if(el.textContent !== t) el.textContent = t;
+      if(strip) el.classList.remove('xan-pos','xan-neg');
+    }
+    function clearAll(){
+      if(busy) return; busy = true;
+      if(obs) obs.disconnect();
+      setText('xanTotal','0'); setText('xanWins','0'); setText('xanLosses','0');
+      setText('xanRate','\u2014',true); setText('xanNet','\u2014',true);
+      $('xanWins') && $('xanWins').classList.add('xan-pos');
+      $('xanLosses') && $('xanLosses').classList.add('xan-neg');
+      var today = $('xanToday');
+      if(today){ today.textContent = 'Today: no closed trades yet'; today.classList.remove('is-green','is-red'); }
+      var wrap = $('xanWrap');
+      if(wrap){
+        var html = '<div class="xan-empty" style="display:flex">No closed trades yet. Your weekly performance will appear here.</div>';
+        if(wrap.innerHTML !== html) wrap.innerHTML = html;
+      }
+      busy = false;
+      watch();
+    }
+    function watch(){
+      if(!obs) obs = new MutationObserver(function(){ clearAll(); });
+      ['xanTotal','xanWins','xanLosses','xanRate','xanNet','xanToday','xanWrap'].forEach(function(id){
+        var el = $(id); if(el) obs.observe(el,{childList:true,subtree:true,characterData:true,attributes:true});
+      });
+    }
+    function init(){ clearAll(); }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    window.addEventListener('load', init);
+  })();
+  </script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/services.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -55,10 +56,21 @@
           <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
           <span class="sidebar-label">Settings</span>
         </a>
-        <a href="services.html" class="sidebar-link active" data-tooltip="XeroAI Services">
-          <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span>
-          <span class="sidebar-label">XeroAI Services</span>
-        </a>
+        <div class="svc-group" id="svcGroup">
+          <button type="button" class="sidebar-link svc-toggle" id="svcToggle" data-tooltip="XeroAI Services" aria-expanded="false">
+            <span class="sidebar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+            <span class="sidebar-label">XeroAI Services</span>
+            <span class="svc-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div class="svc-submenu">
+          <a href="services.html#airtime" class="svc-sublink"><span class="svc-emoji">📱</span>Buy Airtime</a>
+          <a href="services.html#data" class="svc-sublink"><span class="svc-emoji">🌐</span>Buy Data</a>
+          <a href="services.html#electricity" class="svc-sublink"><span class="svc-emoji">⚡</span>Electricity Bills</a>
+          <a href="services.html#cable" class="svc-sublink"><span class="svc-emoji">📺</span>Cable TV</a>
+          <a href="services.html#pins" class="svc-sublink"><span class="svc-emoji">🎫</span>Recharge PINs</a>
+          <a href="services.html#history" class="svc-sublink"><span class="svc-emoji">📜</span>Transaction History</a>
+          </div>
+        </div>
       </nav>
 
       <div class="sidebar-bottom">
@@ -103,60 +115,58 @@
 
         <section class="dash-hero reveal-dash">
           <h1>XeroAI Services</h1>
-          <p>Everything XeroAI offers to power your trading.</p>
+          <p>Airtime, data, bills and more, all in one place.</p>
         </section>
 
-        <div class="overview-row overview-row-secondary">
-          <div class="info-card reveal-dash">
-            <div class="info-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-4 3 3 5-6 4 4"/><path d="M3 21h18"/></svg>
-            </div>
-            <div class="info-card-content">
-              <h4>AI Trading Automation</h4>
-              <p>Connect your Deriv account and let XeroAI act on its signals for you.</p>
-            </div>
-          </div>
-          <div class="info-card reveal-dash">
-            <div class="info-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>
-            </div>
-            <div class="info-card-content">
-              <h4>Live AI Signals</h4>
-              <p>Real-time buy and sell predictions across supported synthetic markets, shown on your dashboard.</p>
-            </div>
-          </div>
-          <div class="info-card reveal-dash">
-            <div class="info-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M22 20V13"/></svg>
-            </div>
-            <div class="info-card-content">
-              <h4>Performance Analytics</h4>
-              <p>Track confidence, prediction accuracy, trade history and weekly results in one place.</p>
-            </div>
-          </div>
-          <div class="info-card reveal-dash">
-            <div class="info-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <div class="info-card-content">
-              <h4>Risk Controls</h4>
-              <p>Stake, take-profit and stop-loss settings that keep every trade within limits you choose.</p>
-            </div>
-          </div>
-        </div>
-
-        <section class="payment-instructions-section" id="servicesSupportSection">
+        <section class="svc-panel" id="panel-overview">
+          <div class="svc-grid"><a class="svc-tile" href="services.html#airtime"><span class="svc-tile-emoji">📱</span><h4>Buy Airtime</h4><p>MTN, Airtel, Glo, 9mobile</p></a><a class="svc-tile" href="services.html#data"><span class="svc-tile-emoji">🌐</span><h4>Buy Data</h4><p>MTN, Airtel, Glo, 9mobile</p></a><a class="svc-tile" href="services.html#electricity"><span class="svc-tile-emoji">⚡</span><h4>Electricity Bills</h4><p>Pay your meter by DisCo</p></a><a class="svc-tile" href="services.html#cable"><span class="svc-tile-emoji">📺</span><h4>Cable TV</h4><p>DStv, GOtv, StarTimes</p></a><a class="svc-tile" href="services.html#pins"><span class="svc-tile-emoji">🎫</span><h4>Recharge PINs</h4><p>Available recharge vouchers</p></a><a class="svc-tile" href="services.html#history"><span class="svc-tile-emoji">📜</span><h4>Transaction History</h4><p>Successful, pending and failed</p></a></div>
+        </section>
+        <section class="svc-panel" id="panel-airtime">
           <div class="monitor-table-card reveal-dash">
-            <h3>Need something else?</h3>
-            <p class="payment-history-subtitle">Ask the XeroAI team about services, features or custom requests.</p>
-            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
-              <a href="https://wa.me/message/RUHRBAGRTGOFH1" target="_blank" rel="noopener noreferrer" class="step-btn step-btn-primary rippleable">
-                <span class="step-btn-label">Contact Support</span>
-              </a>
-              <a href="subscription.html" class="step-btn step-btn-primary rippleable">
-                <span class="step-btn-label">View Subscription</span>
-              </a>
-            </div>
+            <h3>Buy Airtime</h3>
+            <p class="payment-history-subtitle">Top up any network instantly.</p>
+<form class="svc-form" novalidate><div class="svc-field"><label>Network</label><div class="svc-pills" data-pills><button type="button" class="svc-pill">MTN</button><button type="button" class="svc-pill">Airtel</button><button type="button" class="svc-pill">Glo</button><button type="button" class="svc-pill">9mobile</button></div></div><div class="svc-field"><label>Phone number</label><input class="svc-input" type="text" inputmode="tel" placeholder="e.g. 08012345678" autocomplete="off"></div><div class="svc-field"><label>Amount (₦)</label><input class="svc-input" type="text" inputmode="numeric" placeholder="Enter amount" autocomplete="off"></div><div><button type="submit" class="step-btn step-btn-primary rippleable"><span class="step-btn-label">Buy Airtime</span></button></div></form>
+            <p class="svc-note"></p>
+          </div>
+        </section>
+        <section class="svc-panel" id="panel-data">
+          <div class="monitor-table-card reveal-dash">
+            <h3>Buy Data</h3>
+            <p class="payment-history-subtitle">Get a data bundle for any network.</p>
+<form class="svc-form" novalidate><div class="svc-field"><label>Network</label><div class="svc-pills" data-pills><button type="button" class="svc-pill">MTN</button><button type="button" class="svc-pill">Airtel</button><button type="button" class="svc-pill">Glo</button><button type="button" class="svc-pill">9mobile</button></div></div><div class="svc-field"><label>Phone number</label><input class="svc-input" type="text" inputmode="tel" placeholder="e.g. 08012345678" autocomplete="off"></div><div class="svc-field"><label>Data plan</label><select class="svc-input" disabled><option>Plans will appear here</option></select></div><div><button type="submit" class="step-btn step-btn-primary rippleable"><span class="step-btn-label">Buy Data</span></button></div></form>
+            <p class="svc-note"></p>
+          </div>
+        </section>
+        <section class="svc-panel" id="panel-electricity">
+          <div class="monitor-table-card reveal-dash">
+            <h3>Electricity Bills</h3>
+            <p class="payment-history-subtitle">Pay your electricity meter.</p>
+<form class="svc-form" novalidate><div class="svc-field"><label>Distribution company</label><select class="svc-input"><option value="">Select electricity distribution company</option><option>Ikeja Electric</option><option>Eko Electricity (EKEDC)</option><option>Abuja (AEDC)</option><option>Ibadan (IBEDC)</option><option>Enugu (EEDC)</option><option>Port Harcourt (PHED)</option><option>Benin (BEDC)</option><option>Kano (KEDCO)</option><option>Kaduna (KAEDCO)</option><option>Jos (JED)</option><option>Yola (YEDC)</option></select></div><div class="svc-field"><label>Meter number</label><input class="svc-input" type="text" inputmode="numeric" placeholder="Enter meter number" autocomplete="off"></div><div class="svc-field"><label>Amount (₦)</label><input class="svc-input" type="text" inputmode="numeric" placeholder="Enter amount" autocomplete="off"></div><div><button type="submit" class="step-btn step-btn-primary rippleable"><span class="step-btn-label">Pay Bill</span></button></div></form>
+            <p class="svc-note"></p>
+          </div>
+        </section>
+        <section class="svc-panel" id="panel-cable">
+          <div class="monitor-table-card reveal-dash">
+            <h3>Cable TV</h3>
+            <p class="payment-history-subtitle">Renew your TV subscription.</p>
+<form class="svc-form" novalidate><div class="svc-field"><label>Provider</label><div class="svc-pills" data-pills><button type="button" class="svc-pill">DStv</button><button type="button" class="svc-pill">GOtv</button><button type="button" class="svc-pill">StarTimes</button></div></div><div class="svc-field"><label>Smartcard / IUC number</label><input class="svc-input" type="text" inputmode="numeric" placeholder="Enter number" autocomplete="off"></div><div class="svc-field"><label>Package</label><select class="svc-input" disabled><option>Packages will appear here</option></select></div><div><button type="submit" class="step-btn step-btn-primary rippleable"><span class="step-btn-label">Subscribe</span></button></div></form>
+            <p class="svc-note"></p>
+          </div>
+        </section>
+        <section class="svc-panel" id="panel-pins">
+          <div class="monitor-table-card reveal-dash">
+            <h3>Recharge PINs</h3>
+            <p class="payment-history-subtitle">Available recharge vouchers.</p>
+<div class="svc-empty">No recharge vouchers are available yet.</div>
+          </div>
+        </section>
+        <section class="svc-panel" id="panel-history">
+          <div class="monitor-table-card reveal-dash">
+            <h3>Transaction History</h3>
+            <p class="payment-history-subtitle">Your successful, pending and failed transactions.</p>
+<div class="svc-tabs"><button type="button" class="svc-pill selected" data-hist-tab="success">Successful</button><button type="button" class="svc-pill" data-hist-tab="pending">Pending</button><button type="button" class="svc-pill" data-hist-tab="failed">Failed</button></div>
+            <div class="monitor-table-scroll"><table class="monitor-table"><thead><tr><th>Date</th><th>Service</th><th>Details</th><th>Amount</th></tr></thead>
+            <tbody data-hist-body="success"><tr><td colspan="4" class="wallet-empty-row">No successful transactions yet.</td></tr></tbody><tbody data-hist-body="pending" hidden><tr><td colspan="4" class="wallet-empty-row">No pending transactions yet.</td></tr></tbody><tbody data-hist-body="failed" hidden><tr><td colspan="4" class="wallet-empty-row">No failed transactions yet.</td></tr></tbody></table></div>
           </div>
         </section>
 
@@ -199,6 +209,7 @@
   <script src="js/firebase-init.js"></script>
   <script src="js/require-onboarded.js"></script>
   <script src="js/dashboard.js"></script>
-    <script src="js/pwa.js"></script>
+    <script src="js/services.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>
